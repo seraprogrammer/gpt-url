@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ChatGPT Link Generator</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 2rem;
+      background: #f7f7f7;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px 0;
+      width: 100%;
+      max-width: 500px;
+    }
+    #output a {
+      display: inline-block;
+      margin-top: 20px;
+      color: blue;
+    }
+  </style>
+</head>
+<body>
+  <h2>Generate ChatGPT Link</h2>
+  <label>
+    Prompt:
+    <input type="text" id="prompt" placeholder="Please help me understand this documentation">
+  </label>
+  <br>
+  <label>
+    URL:
+    <input type="text" id="url" placeholder="https://example.com/docs/page.md">
+  </label>
+  <br>
+  <button onclick="generateLink()">Generate Link</button>
+  <div id="output"></div>
+
+  <script>
+    function generateLink() {
+      const prompt = document.getElementById("prompt").value;
+      const url = document.getElementById("url").value;
+
+      if (!prompt || !url) {
+        alert("Please enter both prompt and URL.");
+        return;
+      }
+
+      const fullPrompt = `${prompt}: ${url}`;
+      const encodedPrompt = encodeURIComponent(fullPrompt);
+      const chatgptLink = `https://chatgpt.com/?model=gpt-4&q=${encodedPrompt}`;
+
+      document.getElementById("output").innerHTML = `
+        <p>Your ChatGPT Link:</p>
+        <a href="${chatgptLink}" target="_blank">${chatgptLink}</a>
+      `;
+    }
+  </script>
+</body>
+</html>
